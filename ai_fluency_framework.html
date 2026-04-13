@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Fluency Capability Building Framework — StackRoute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   DESIGN SYSTEM  —  StackRoute-inspired editorial
+   Principles: Swiss grid, editorial typography, monochrome
+   palette with one warm accent, rules as structure, asymmetry.
+   ========================================================= */
+:root{
+  --ink:#0E0E0E;          /* near-black */
+  --ink-2:#2A2A2A;
+  --paper:#F6F3EE;        /* warm off-white (StackRoute-ish) */
+  --paper-2:#ECE7DE;
+  --rule:#141414;
+  --muted:#6B6A66;
+  --accent:#E1562B;       /* single warm accent */
+  --accent-ink:#1A1A1A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.serif{font-family:'Fraunces',Georgia,serif; font-weight:600; letter-spacing:-.01em;}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace; font-size:12px; letter-spacing:.04em;}
+.eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace; font-size:11px; text-transform:uppercase; letter-spacing:.2em; color:var(--muted);}
+a{color:inherit}
+
+/* ---------- Layout ---------- */
+.container{max-width:1200px; margin:0 auto; padding:0 32px;}
+.grid{display:grid; gap:32px;}
+hr.rule{border:0; border-top:1px solid var(--rule); margin:0;}
+.thin{border-top:1px solid #CFCAC0 !important;}
+
+/* ---------- Top bar ---------- */
+.topbar{border-bottom:1px solid var(--rule); background:var(--paper); position:sticky; top:0; z-index:40; backdrop-filter:saturate(140%);}
+.topbar-inner{display:flex; align-items:center; justify-content:space-between; padding:18px 32px; max-width:1200px; margin:0 auto;}
+.logo{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-.02em;}
+.logo-mark{width:22px; height:22px; background:var(--ink); position:relative;}
+.logo-mark::after{content:""; position:absolute; right:-6px; bottom:-6px; width:10px; height:10px; background:var(--accent);}
+.nav{display:none; gap:28px;}
+@media(min-width:900px){ .nav{display:flex} }
+.nav a{text-decoration:none; font-size:13px; color:var(--muted); transition:color .2s;}
+.nav a:hover, .nav a.active{color:var(--ink);}
+.nav a.active{position:relative;}
+.nav a.active::after{content:""; position:absolute; left:0; right:0; bottom:-22px; height:2px; background:var(--accent);}
+
+/* ---------- Hero ---------- */
+.hero{padding:90px 0 60px; position:relative;}
+.hero-grid{display:grid; grid-template-columns:1fr; gap:40px;}
+@media(min-width:900px){ .hero-grid{grid-template-columns: 140px 1fr; gap:60px;} }
+.hero h1{
+  font-family:'Fraunces',serif; font-weight:600;
+  font-size:clamp(44px, 7vw, 96px);
+  line-height:.98; letter-spacing:-.035em; margin:18px 0 30px;
+}
+.hero h1 em{font-style:italic; color:var(--accent); font-weight:500;}
+.hero-meta{display:flex; flex-wrap:wrap; gap:32px; padding-top:24px; border-top:1px solid var(--rule);}
+.hero-meta > div{min-width:160px;}
+.hero-meta .k{font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.2em; color:var(--muted); margin-bottom:6px;}
+.hero-sidenum{font-family:'Fraunces',serif; font-size:120px; line-height:1; color:var(--paper-2); font-weight:600; user-select:none;}
+@media(max-width:900px){ .hero-sidenum{display:none} }
+
+/* ---------- Section shell ---------- */
+section.block{padding:80px 0; border-top:1px solid var(--rule);}
+.section-head{display:grid; grid-template-columns: 80px 1fr; gap:24px; margin-bottom:48px; align-items:start;}
+.section-num{font-family:'Fraunces',serif; font-size:56px; line-height:1; color:var(--ink); font-weight:600;}
+.section-num .dot{color:var(--accent);}
+.section-title{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(28px, 3.5vw, 44px); line-height:1.05; letter-spacing:-.02em; margin:0 0 10px;}
+.section-sub{color:var(--muted); max-width:66ch; font-size:17px;}
+
+/* ---------- Phase cards (editorial accordion) ---------- */
+.component{
+  display:grid; grid-template-columns: 56px 1fr auto; gap:24px; align-items:baseline;
+  padding:26px 0; border-top:1px solid #CFCAC0; cursor:pointer;
+  transition:background .2s, padding .25s;
+}
+.component:hover{ background:linear-gradient(90deg, transparent, rgba(225,86,43,0.04) 40%, transparent); padding-left:8px;}
+.component:last-of-type{border-bottom:1px solid #CFCAC0;}
+.component .idx{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); padding-top:6px;}
+.component h3{margin:0 0 6px; font-family:'Fraunces',serif; font-weight:600; font-size:24px; letter-spacing:-.015em; line-height:1.15;}
+.component .fmt{font-size:14px; color:var(--muted);}
+.component .meta{text-align:right; font-size:12px; color:var(--muted); white-space:nowrap; padding-top:6px;}
+.component .meta strong{display:block; color:var(--ink); font-size:13px; font-weight:600;}
+.component-body{display:none; padding:0 0 28px; grid-column:2 / -1;}
+.component.open .component-body{display:block;}
+.component .plus{
+  display:inline-block; width:14px; height:14px; position:relative;
+  transition:transform .3s;
+}
+.component .plus::before,.component .plus::after{
+  content:""; position:absolute; background:var(--ink);
+  left:0; right:0; top:50%; height:1.5px; transform:translateY(-50%);
+}
+.component .plus::after{transform:rotate(90deg);}
+.component.open .plus::after{transform:rotate(0);}
+.component-body .desc{font-size:17px; line-height:1.6; margin:0 0 20px; max-width:70ch;}
+.role-split{display:grid; gap:0; grid-template-columns:1fr; border-top:1px solid #CFCAC0;}
+@media(min-width:800px){ .role-split{grid-template-columns:repeat(3,1fr);} }
+.role-cell{padding:18px 20px 18px 0; border-bottom:1px solid #CFCAC0;}
+@media(min-width:800px){
+  .role-cell{border-bottom:0; border-right:1px solid #CFCAC0;}
+  .role-cell:last-child{border-right:0; padding-right:0;}
+  .role-cell + .role-cell{padding-left:20px;}
+}
+.role-cell .k{font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.18em; color:var(--muted); margin-bottom:6px;}
+.role-cell .v{font-size:14.5px; line-height:1.55;}
+
+/* ---------- Phase eyebrow ---------- */
+.phase-label{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.25em; color:var(--ink);
+  padding:6px 10px; border:1px solid var(--ink); background:transparent;
+}
+.phase-label.filled{background:var(--ink); color:var(--paper);}
+.phase-label.accent{background:var(--accent); color:#fff; border-color:var(--accent);}
+
+/* ---------- Role tabs ---------- */
+.tabs{display:flex; flex-wrap:wrap; gap:0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);}
+.tab{
+  flex:1; min-width:200px; padding:24px 22px; background:transparent; border:0; border-right:1px solid #CFCAC0;
+  text-align:left; cursor:pointer; transition:background .2s; font-family:inherit;
+}
+.tab:last-child{border-right:0;}
+.tab .tag{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.2em; color:var(--muted); display:block; margin-bottom:6px;}
+.tab .name{font-family:'Fraunces',serif; font-size:22px; font-weight:600; letter-spacing:-.015em;}
+.tab.active{background:var(--ink); color:var(--paper);}
+.tab.active .tag{color:var(--accent);}
+.role-panel{padding:48px 0; display:grid; grid-template-columns:1fr; gap:32px;}
+@media(min-width:900px){ .role-panel{grid-template-columns: 1fr 1fr;} }
+.role-panel .item{border-top:1px solid #CFCAC0; padding-top:18px;}
+.role-panel .item .k{font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.2em; color:var(--muted); margin-bottom:8px;}
+.role-panel .item .v{font-family:'Fraunces',serif; font-size:22px; font-weight:500; line-height:1.3;}
+.role-panel .item.highlight .v{color:var(--accent); font-size:32px;}
+
+/* ---------- Table ---------- */
+.tools{display:flex; gap:12px; margin-bottom:18px; flex-wrap:wrap;}
+.tools input, .tools select{
+  font-family:inherit; font-size:13px; padding:10px 14px;
+  background:transparent; border:1px solid var(--rule); border-radius:0;
+  color:var(--ink); outline:none;
+}
+.tools input{width:280px;}
+.tools input:focus, .tools select:focus{border-color:var(--accent);}
+.tbl-wrap{border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); overflow-x:auto;}
+table.st{width:100%; border-collapse:collapse; font-size:14.5px;}
+table.st thead th{
+  text-align:left; padding:16px 14px; font-family:'JetBrains Mono',monospace;
+  font-size:11px; text-transform:uppercase; letter-spacing:.18em; color:var(--muted);
+  border-bottom:1px solid var(--rule); font-weight:500; cursor:pointer; background:transparent;
+}
+table.st thead th:hover{color:var(--ink);}
+table.st tbody td{padding:18px 14px; border-bottom:1px solid #CFCAC0; vertical-align:top;}
+table.st tbody tr:last-child td{border-bottom:0;}
+table.st tbody tr:hover{background:rgba(225,86,43,0.05);}
+.sprint-id{font-family:'Fraunces',serif; font-weight:600; font-size:18px;}
+
+/* ---------- Quick ref cards ---------- */
+.qr{display:grid; grid-template-columns:1fr; gap:0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);}
+@media(min-width:900px){ .qr{grid-template-columns:repeat(3,1fr);} }
+.qr-card{padding:36px 30px; border-right:1px solid #CFCAC0; position:relative;}
+.qr-card:last-child{border-right:0;}
+@media(max-width:899px){ .qr-card{border-right:0; border-bottom:1px solid #CFCAC0;} .qr-card:last-child{border-bottom:0;} }
+.qr-card .num{font-family:'Fraunces',serif; font-size:80px; line-height:1; color:var(--paper-2); font-weight:600; position:absolute; top:20px; right:20px;}
+.qr-card .q{font-family:'Fraunces',serif; font-style:italic; font-size:22px; line-height:1.25; margin:20px 0; max-width:28ch;}
+.qr-card .row{display:flex; justify-content:space-between; padding-top:14px; margin-top:18px; border-top:1px solid #CFCAC0; font-size:13px;}
+.qr-card .row strong{color:var(--accent);}
+
+/* ---------- Principles (marquee-style list) ---------- */
+.principles-list{margin:0; padding:0; list-style:none; border-top:1px solid var(--rule);}
+.principle{
+  display:grid; grid-template-columns:80px 1fr auto; gap:32px; align-items:baseline;
+  padding:34px 0; border-bottom:1px solid #CFCAC0; transition:padding .3s;
+}
+.principle:hover{padding-left:12px;}
+.principle .n{font-family:'Fraunces',serif; font-size:42px; font-weight:600; line-height:1; color:var(--accent);}
+.principle h4{margin:0; font-family:'Fraunces',serif; font-size:28px; font-weight:600; letter-spacing:-.015em; line-height:1.15;}
+.principle p{margin:10px 0 0; color:var(--muted); max-width:60ch;}
+.principle .arrow{align-self:center; font-family:'Fraunces',serif; font-size:24px; color:var(--ink); transition:transform .3s;}
+.principle:hover .arrow{transform:translateX(6px); color:var(--accent);}
+
+/* ---------- Footer ---------- */
+footer.ft{padding:50px 0 40px; border-top:1px solid var(--rule); margin-top:80px;}
+.ft-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; font-size:12px; color:var(--muted); font-family:'JetBrains Mono',monospace; letter-spacing:.08em; text-transform:uppercase;}
+
+/* Copy button */
+.copy-btn{background:transparent; border:0; font:inherit; color:var(--accent); cursor:pointer; font-size:11px; padding:0 0 0 8px; opacity:0; transition:opacity .2s;}
+.component h3:hover .copy-btn{opacity:1;}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo"><span class="logo-mark"></span><span>StackRoute<span style="color:var(--muted); font-weight:400;">/ AI Fluency</span></span></div>
+    <nav class="nav" id="topnav">
+      <a href="#overview">Overview</a>
+      <a href="#phase-1">Impart</a>
+      <a href="#phase-2">Immerse</a>
+      <a href="#phase-3">Introspect</a>
+      <a href="#roles">Roles</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#principles">Principles</a>
+    </nav>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- ============ HERO ============ -->
+  <section id="overview" class="hero">
+    <div class="hero-grid">
+      <div class="hero-sidenum">00</div>
+      <div>
+        <div class="eyebrow">Capability Framework · 2026</div>
+        <h1>AI fluency, built through <em>practice</em>, measured in <em>outcomes</em>.</h1>
+        <p style="max-width:60ch; font-size:19px; color:var(--ink-2); margin:0 0 36px;">
+          A three-phase learning programme for senior practitioners — delivered on the
+          <span style="font-family:'Fraunces',serif; font-style:italic; color:var(--accent);">Impart → Immerse → Introspect</span>
+          model, anchored in the real work of architects, engineering managers, and service managers.
+        </p>
+        <div class="hero-meta">
+          <div><div class="k">Target Roles</div><div>Architects · Engineering Managers · Service Managers</div></div>
+          <div><div class="k">Learner Profile</div><div>Mid-level, 10+ yrs, practicing roles</div></div>
+          <div><div class="k">Total Effort</div><div>~14–16 hrs · 8 weeks + post-program</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 1 ============ -->
+  <section id="phase-1" class="block">
+    <div class="section-head">
+      <div class="section-num">01<span class="dot">.</span></div>
+      <div>
+        <span class="phase-label filled">Phase · Impart</span>
+        <h2 class="section-title" style="margin-top:16px;">Show me. Tell me.</h2>
+        <p class="section-sub">Build foundational AI fluency through structured content delivery — learners consume curated learning material at their own pace.</p>
+      </div>
+    </div>
+    <div id="phase1List"></div>
+  </section>
+
+  <!-- ============ PHASE 2 ============ -->
+  <section id="phase-2" class="block">
+    <div class="section-head">
+      <div class="section-num">02<span class="dot">.</span></div>
+      <div>
+        <span class="phase-label">Phase · Immerse</span>
+        <h2 class="section-title" style="margin-top:16px;">Let me. Help me.</h2>
+        <p class="section-sub">Deepen capability through hands-on exercises, scenario-based learning, and guided problem-solving — learners apply AI in role-specific contexts.</p>
+      </div>
+    </div>
+    <div id="phase2List"></div>
+  </section>
+
+  <!-- ============ PHASE 3 ============ -->
+  <section id="phase-3" class="block">
+    <div class="section-head">
+      <div class="section-num">03<span class="dot">.</span></div>
+      <div>
+        <span class="phase-label accent">Phase · Introspect</span>
+        <h2 class="section-title" style="margin-top:16px;">Measure me. Help others.</h2>
+        <p class="section-sub">Consolidate learning through reflection, demonstration of capability, and measurable productivity outcomes in real work contexts.</p>
+      </div>
+    </div>
+    <div id="phase3List"></div>
+  </section>
+
+  <!-- ============ ROLES ============ -->
+  <section id="roles" class="block">
+    <div class="section-head">
+      <div class="section-num">04<span class="dot">.</span></div>
+      <div>
+        <h2 class="section-title">Learning maps, per role.</h2>
+        <p class="section-sub">Each persona carries a distinct focus, toolset, and set of outcome metrics. Switch tabs to compare.</p>
+      </div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-role="arch"><span class="tag">Persona 01</span><span class="name">Architects</span></button>
+      <button class="tab" data-role="em"><span class="tag">Persona 02</span><span class="name">Engineering Managers</span></button>
+      <button class="tab" data-role="sm"><span class="tag">Persona 03</span><span class="name">Service Managers</span></button>
+    </div>
+    <div class="role-panel" id="rolePanel"></div>
+  </section>
+
+  <!-- ============ TIMELINE ============ -->
+  <section id="timeline" class="block">
+    <div class="section-head">
+      <div class="section-num">05<span class="dot">.</span></div>
+      <div>
+        <h2 class="section-title">Eight weeks, five sprints.</h2>
+        <p class="section-sub">A sprint-based cadence with post-program checkpoints at day 30, 60, and 90.</p>
+      </div>
+    </div>
+    <div class="tools">
+      <input id="sprintSearch" type="text" placeholder="Search activities…" />
+      <select id="sprintPhase">
+        <option value="">All Phases</option>
+        <option>IMPART</option><option>IMMERSE</option><option>INTROSPECT</option>
+      </select>
+    </div>
+    <div class="tbl-wrap">
+      <table class="st">
+        <thead><tr>
+          <th data-k="0">Sprint</th><th data-k="1">Week</th><th data-k="2">Phase</th>
+          <th>Activity</th><th>Format</th><th>Short-term</th><th>Long-term</th>
+        </tr></thead>
+        <tbody id="sprintBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ QUICK REF ============ -->
+  <section id="quickref" class="block">
+    <div class="section-head">
+      <div class="section-num">06<span class="dot">.</span></div>
+      <div>
+        <h2 class="section-title">Three phases at a glance.</h2>
+        <p class="section-sub">One question, one modality, one outcome — per phase.</p>
+      </div>
+    </div>
+    <div class="qr" id="qrCards"></div>
+  </section>
+
+  <!-- ============ PRINCIPLES ============ -->
+  <section id="principles" class="block">
+    <div class="section-head">
+      <div class="section-num">07<span class="dot">.</span></div>
+      <div>
+        <h2 class="section-title">What we stand for.</h2>
+        <p class="section-sub">Five commitments that keep the programme honest.</p>
+      </div>
+    </div>
+    <ul class="principles-list" id="principleList"></ul>
+  </section>
+
+  <footer class="ft">
+    <div class="ft-grid">
+      <span>StackRoute · AI Fluency Framework</span>
+      <span>v1.0 · 2026</span>
+      <span>Impart · Immerse · Introspect</span>
+    </div>
+  </footer>
+</main>
+
+<script>
+// ============ DATA ============
+const phase1=[
+  {c:'AI Foundations Module',d:'Core AI/ML concepts, GenAI landscape, LLMs, prompt engineering fundamentals, AI ethics & responsible use.',arch:'AI in architecture patterns, AI-augmented design thinking, evaluating AI/ML services.',em:'AI in engineering workflows, team productivity with AI, AI-powered code review & testing.',sm:'AI in service operations, incident prediction, AI-driven SLA management.',fmt:'PDF Guide + Short Videos (10-15 min each)',dur:'2–3 hrs',del:'Self-paced LMS'},
+  {c:'AI Tools Walkthrough',d:'Hands-on orientation to Copilot, Claude, and other AI productivity tools — prompting techniques, output evaluation, limitations.',arch:'Architecture documentation, trade-off analysis, solution comparison.',em:'Sprint planning, backlog refinement, effort estimation, code generation.',sm:'Incident triage, root-cause analysis, knowledge base generation.',fmt:'Recorded Masterclass + Guided PDF',dur:'2 hrs',del:'Self-paced LMS'},
+  {c:'Role-Specific AI Use Cases',d:'Curated library of 5-8 real-world use cases per role showing AI application in day-to-day decisions.',arch:'AI-assisted architecture reviews, cloud cost optimization, client solution design.',em:'AI-powered delivery dashboards, risk prediction, resource allocation optimization.',sm:'Predictive maintenance, service desk automation, proactive incident management.',fmt:'Case Study PDFs + Video Walkthroughs',dur:'2–3 hrs',del:'Self-paced LMS'},
+  {c:'AI Decision Framework',d:'When to use AI, when not to, evaluating AI output quality, risk assessment for AI-assisted decisions.',arch:'Build vs. buy AI decisions, architecture readiness, client advisory on AI adoption.',em:'AI adoption roadmap for teams, measuring AI ROI, managing AI tool sprawl.',sm:'AI governance in service delivery, compliance, AI-augmented SOP creation.',fmt:'PDF Framework + Bite-sized Videos',dur:'1–2 hrs',del:'Self-paced LMS'}
+];
+const phase2=[
+  {c:'Guided Scenario Exercises',d:'Structured exercises with a real-world problem, stepwise AI tool guidance, and expected output criteria. Learner attempts, then compares with model answer.',arch:'Client requests AI-ready cloud architecture — draft, evaluate trade-offs, document assumptions.',em:'Sprint delivery at risk — triage blockers, redistribute tasks, generate status report.',sm:'SLA breach imminent — analyse trends, draft remediation, communicate with stakeholders.',fmt:'Guided Exercise PDF + AI Tool Sandbox',dur:'2–3 hrs',del:'Sprint-based / LMS'},
+  {c:'Case-Based Learning Labs',d:'Deep-dive into 2-3 complex business cases per role. Learner analyses, applies AI tools, and produces a deliverable (doc, plan, or recommendation).',arch:'Migrating monolith to microservices — evaluate patterns, risks, phasing, and cost.',em:'Engineering team scaling 10→40 — design onboarding, processes, tooling strategy.',sm:'Customer-facing service degradation — root cause, automated resolution, preventive action.',fmt:'Case Study Document + Video Debrief',dur:'3–4 hrs / case',del:'Self-paced / Cohort'},
+  {c:'AI-Assisted Decision Labs',d:'Learner is given incomplete info (like real-world) and must use AI tools to fill gaps, validate assumptions, and make a justified decision.',arch:"Incomplete RFP — infer requirements, build architecture options, present trade-offs.",em:'Underperforming team data — diagnose bottlenecks, model interventions, propose plan.',sm:'Ambiguous service ticket data — classify, prioritise, generate resolution playbooks.',fmt:'Structured Exercise + Facilitated Debrief',dur:'2 hrs',del:'Cohort / Sprint-based'},
+  {c:'Panel / Masterclass Participation',d:'Live or recorded expert panels where practitioners discuss AI use in real projects. Learners submit questions, reflect on discussion points.',arch:'AI in enterprise architecture: practitioner panel with Q&A.',em:'AI-led engineering delivery: case walk-through by experienced EM.',sm:'AI in service excellence: live debrief on an AI-managed incident lifecycle.',fmt:'Recorded Masterclass + Reflection Notes',dur:'90 min',del:'Live / Recorded LMS'}
+];
+const phase3=[
+  {c:'Reflection & Self-Assessment',d:'Structured reflection templates: What did I learn? How did I apply it? Where did AI help most? What will I do differently?',arch:'Architecture decisions with vs. without AI — quality and speed delta.',em:'Sprint/delivery performance improvements driven by AI tool adoption.',sm:'Service outcomes — MTTR, SLA adherence, escalation reduction after AI usage.',fmt:'Reflection Template + Optional Video Journal',dur:'30–60 min',del:'Self-paced / LMS'},
+  {c:'Demonstration / Showcase',d:'Learner presents a real-world scenario where they applied AI. Peer or manager feedback provided. Simulates mock client / stakeholder presentation.',arch:'Mock client presentation — AI-augmented solution design for a hypothetical RFP.',em:'Design review — AI-enhanced team delivery plan with measurable efficiency gains.',sm:'Scenario presentation — AI-driven service improvement proposal with KPI projections.',fmt:'Presentation Deck + Video Recording',dur:'2–3 hrs',del:'Cohort / Panel Review'},
+  {c:'Outcome Measurement',d:'Structured measurement of pre-to-post capability shift: knowledge quiz, skill rubric, and real-work productivity metrics.',arch:'Decision speed, architecture quality score, client satisfaction on AI-assisted proposals.',em:'Sprint velocity, defect reduction, AI tool adoption rate across team.',sm:'MTTR improvement, SLA hit rate, AI-assisted resolutions vs. manual.',fmt:'Pre/Post Quiz + Manager Feedback',dur:'30 min',del:'LMS + Manager Survey'},
+  {c:'Continuous Learning Pledge',d:'Learner commits to 2-3 AI habits or practices to sustain post-program. Shared with manager. Reviewed at 30/60/90 days.',arch:'Use AI in next 2 architecture reviews; share outcomes at next team meeting.',em:'AI-assisted sprint planning for next 3 sprints; track productivity delta.',sm:'AI-first incident response for next 30 days; log outcome of each application.',fmt:'1-page Pledge + 30/60/90 Check-in',dur:'Ongoing',del:'Manager / LMS'}
+];
+const roles={
+  arch:{name:'Architects',focus:'Architecture decision-making with AI; design trade-off analysis; client-facing AI solution discussions.',tools:'Copilot, Claude — docs, design reviews, solution comparisons, RFP responses.',metrics:'Design quality · decision speed · client satisfaction on AI-assisted proposals.',hours:'~14–16 hrs'},
+  em:{name:'Engineering Managers',focus:'Planning & team productivity; AI-enabled workflow and delivery management; engineering efficiency.',tools:'Copilot, Claude — sprint planning, code review, status reports, team analytics.',metrics:'Sprint velocity · defect rate · AI tool adoption % · delivery predictability.',hours:'~14–16 hrs'},
+  sm:{name:'Service Managers',focus:'Service optimisation; operational efficiency; incident & service lifecycle management.',tools:'Copilot, Claude — incident triage, SLA tracking, runbook generation, RCA automation.',metrics:'MTTR · SLA adherence % · escalation reduction · AI-assisted resolution rate.',hours:'~14–16 hrs'}
+};
+const sprints=[
+  ['Sprint 1','Week 1–2','IMPART','AI Foundations Module + AI Tools Walkthrough','Self-paced videos + PDF guides','PDF + Short Videos','SCORM Module'],
+  ['Sprint 2','Week 3–4','IMPART','Role-Specific AI Use Cases + AI Decision Framework','Case study PDFs + bite-sized videos','PDF + Recorded Masterclass','SCORM Module'],
+  ['Sprint 3','Week 5–6','IMMERSE','Guided Scenario Exercises + Case-Based Labs','Guided exercise PDFs + AI tool sandbox','Exercise PDF + Video Debrief','Interactive SCORM Lab'],
+  ['Sprint 4','Week 7','IMMERSE','AI Decision Labs + Panel Participation','Structured exercises + panel recording','Recorded Panel + Reflection Template','SCORM + Live Cohort'],
+  ['Sprint 5','Week 8','INTROSPECT','Reflection + Showcase + Outcome Assessment','Presentation deck + manager feedback','Pres. Deck + Reflection PDF','SCORM + Live Review'],
+  ['Post-Program','Day 30/60/90','INTROSPECT','Continuous Learning Pledge Check-ins','30/60/90 check-in template','Survey + Manager Template','LMS + Manager Portal']
+];
+const quickRef=[
+  {n:'01',phase:'Impart',model:'Show me → Tell me',q:'What is AI, and how does it apply to my role?',modality:'Videos, PDFs, masterclasses, bite-sized modules.',tools:'Copilot, Claude — observed in demos.',out:'Module completion + knowledge quiz score.',dur:'Weeks 1–4',hrs:'~8–10 hrs'},
+  {n:'02',phase:'Immerse',model:'Let me → Help me',q:'How do I use AI to solve real problems in my work today?',modality:'Scenario labs, case studies, decision exercises, panels.',tools:'Copilot, Claude — hands-on in exercises.',out:'Scenario submissions, case deliverables, reflections.',dur:'Weeks 5–7',hrs:'~10–12 hrs'},
+  {n:'03',phase:'Introspect',model:'Measure me → Help others',q:'What has changed in my decisions and productivity?',modality:'Reflection, showcase, measurement, 30/60/90 pledge.',tools:'Copilot, Claude — applied in real work.',out:'Pre/post scores, manager feedback, KPIs, pledges.',dur:'Week 8 + 30/60/90',hrs:'~4–5 hrs'}
+];
+const principles=[
+  {n:'01',t:'Capability, not Content',d:'The goal is measurable change in decision-making, productivity, and fluency — not course completion alone.'},
+  {n:'02',t:'Role-specific, not Generic',d:'Every scenario, case, metric, and prompt is anchored in Architect, EM, or SM realities.'},
+  {n:'03',t:'Proprietary & Reusable',d:'All materials are org-owned and LMS-hosted, built to update module-by-module as AI evolves.'},
+  {n:'04',t:'Start Fast, Scale Right',d:'Begin with PDF and video formats. Migrate to SCORM-compliant packages as the programme matures.'},
+  {n:'05',t:'Tools are the Medium',d:'Copilot, Claude, and others are woven throughout — real tools on real problems, not demos.'}
+];
+
+// ============ RENDER: Components ============
+function renderList(arr, target, phaseLabel){
+  document.getElementById(target).innerHTML = arr.map((x,i)=>`
+    <div class="component" data-idx="${i}">
+      <div class="idx">${String(i+1).padStart(2,'0')} / ${String(arr.length).padStart(2,'0')}</div>
+      <div>
+        <h3>${x.c}<button class="copy-btn" data-copy="${x.c}">copy</button></h3>
+        <div class="fmt">${x.fmt}</div>
+        <div class="component-body">
+          <p class="desc">${x.d}</p>
+          <div class="role-split">
+            <div class="role-cell"><div class="k">Architects</div><div class="v">${x.arch}</div></div>
+            <div class="role-cell"><div class="k">Engineering Managers</div><div class="v">${x.em}</div></div>
+            <div class="role-cell"><div class="k">Service Managers</div><div class="v">${x.sm}</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="meta"><strong>${x.dur}</strong>${x.del}<br><span class="plus" style="margin-top:8px;"></span></div>
+    </div>`).join('');
+}
+renderList(phase1,'phase1List');
+renderList(phase2,'phase2List');
+renderList(phase3,'phase3List');
+document.querySelectorAll('.component').forEach(el=>{
+  el.addEventListener('click', e=>{
+    if(e.target.closest('.copy-btn')) return;
+    el.classList.toggle('open');
+  });
+});
+
+// ============ RENDER: Role tabs ============
+function renderRole(k){
+  const r = roles[k];
+  document.getElementById('rolePanel').innerHTML = `
+    <div class="item"><div class="k">Core Focus</div><div class="v">${r.focus}</div></div>
+    <div class="item"><div class="k">Primary AI Tools</div><div class="v">${r.tools}</div></div>
+    <div class="item"><div class="k">Outcome Metrics</div><div class="v">${r.metrics}</div></div>
+    <div class="item highlight"><div class="k">Total Learning Hours</div><div class="v">${r.hours}</div></div>`;
+}
+renderRole('arch');
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    renderRole(t.dataset.role);
+  });
+});
+
+// ============ RENDER: Sprint table ============
+let sortCol=null, sortDir=1;
+function renderSprints(){
+  const q=document.getElementById('sprintSearch').value.toLowerCase();
+  const p=document.getElementById('sprintPhase').value;
+  let rows=sprints.filter(r=>(!q||r.some(c=>String(c).toLowerCase().includes(q))) && (!p||r[2]===p));
+  if(sortCol!==null) rows.sort((a,b)=>(a[sortCol]>b[sortCol]?1:-1)*sortDir);
+  document.getElementById('sprintBody').innerHTML = rows.map(r=>`
+    <tr>
+      <td class="sprint-id">${r[0]}</td>
+      <td class="mono" style="color:var(--muted)">${r[1]}</td>
+      <td><span class="phase-label ${r[2]==='INTROSPECT'?'accent':(r[2]==='IMMERSE'?'filled':'')}">${r[2]}</span></td>
+      <td>${r[3]}</td>
+      <td style="color:var(--muted)">${r[4]}</td>
+      <td style="color:var(--muted)">${r[5]}</td>
+      <td style="color:var(--muted)">${r[6]}</td>
+    </tr>`).join('');
+}
+document.getElementById('sprintSearch').addEventListener('input',renderSprints);
+document.getElementById('sprintPhase').addEventListener('change',renderSprints);
+document.querySelectorAll('th[data-k]').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const k=+th.dataset.k;
+    sortDir=(sortCol===k)?-sortDir:1; sortCol=k;
+    renderSprints();
+  });
+});
+renderSprints();
+
+// ============ RENDER: Quick ref ============
+document.getElementById('qrCards').innerHTML = quickRef.map(q=>`
+  <div class="qr-card">
+    <div class="num">${q.n}</div>
+    <div class="eyebrow">${q.phase}</div>
+    <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); margin-top:6px;">${q.model}</div>
+    <p class="q">"${q.q}"</p>
+    <div style="font-size:14px; color:var(--ink-2);"><strong style="color:var(--ink)">Modality.</strong> ${q.modality}</div>
+    <div style="font-size:14px; color:var(--ink-2); margin-top:8px;"><strong style="color:var(--ink)">Tools.</strong> ${q.tools}</div>
+    <div style="font-size:14px; color:var(--ink-2); margin-top:8px;"><strong style="color:var(--ink)">Output.</strong> ${q.out}</div>
+    <div class="row"><span>${q.dur}</span><strong>${q.hrs}</strong></div>
+  </div>`).join('');
+
+// ============ RENDER: Principles ============
+document.getElementById('principleList').innerHTML = principles.map(p=>`
+  <li class="principle">
+    <div class="n">${p.n}</div>
+    <div><h4>${p.t}</h4><p>${p.d}</p></div>
+    <div class="arrow">→</div>
+  </li>`).join('');
+
+// ============ Copy-to-clipboard ============
+document.addEventListener('click', e=>{
+  const b=e.target.closest('[data-copy]');
+  if(!b) return;
+  e.stopPropagation();
+  navigator.clipboard.writeText(b.dataset.copy);
+  const old=b.textContent; b.textContent='copied'; b.style.opacity='1';
+  setTimeout(()=>{b.textContent=old; b.style.opacity='';},1200);
+});
+
+// ============ Active nav on scroll ============
+const links=document.querySelectorAll('.nav a');
+const sections=[...links].map(a=>document.querySelector(a.getAttribute('href')));
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY+120; let idx=0;
+  sections.forEach((s,i)=>{ if(s && s.offsetTop<=y) idx=i; });
+  links.forEach(l=>l.classList.remove('active'));
+  links[idx]&&links[idx].classList.add('active');
+});
+</script>
+</body>
+</html>
